@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signify Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body admin-dark">
+    <main class="admin-shell">
+        <header class="admin-hero">
+            <div class="admin-brand-row">
+                <a class="admin-brand" href="/">
+                    <span class="admin-brand-mark">AI</span>
+                    <span>Signify</span>
+                </a>
+                <div class="admin-header-actions">
+                    <button id="admin-theme-toggle" class="admin-theme-toggle" type="button" aria-label="Switch to dark mode">
+                        <span id="admin-theme-icon">Moon</span>
+                    </button>
+                    <a class="admin-home-link" href="/">Back to Website</a>
+                </div>
+            </div>
+
+            <div class="admin-hero-content">
+                <div>
+                    <p class="admin-eyebrow">Operations Center</p>
+                    <h1>Admin Dashboard</h1>
+                    <p class="admin-subtitle">Monitor feedback, saved scan results, and premium upgrade requests from one clean workspace.</p>
+                    <div class="admin-hero-tags">
+                        <span>Live Analytics</span>
+                        <span>CSV Export</span>
+                        <span>Search & Delete</span>
+                    </div>
+                </div>
+                <div class="admin-hero-visual">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="AI assistant dashboard illustration">
+                    <div class="admin-system-card">
+                        <span class="admin-live-dot"></span>
+                        <div>
+                            <strong>Backend Status</strong>
+                            <p id="backend-status">Connecting to local server...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-stats">
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon admin-stat-feedback">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1380/1380338.png" alt="">
+                </div>
+                <div>
+                    <span id="feedback-count">0</span>
+                    <p>Feedback Messages</p>
+                </div>
+                <div class="admin-stat-spark"><span></span><span></span><span></span></div>
+            </article>
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon admin-stat-scans">
+                    <img src="https://cdn-icons-png.flaticon.com/512/685/685655.png" alt="">
+                </div>
+                <div>
+                    <span id="scan-count">0</span>
+                    <p>Saved Scan Results</p>
+                </div>
+                <div class="admin-stat-spark"><span></span><span></span><span></span></div>
+            </article>
+            <article class="admin-stat-card">
+                <div class="admin-stat-icon admin-stat-premium">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png" alt="">
+                </div>
+                <div>
+                    <span id="premium-count">0</span>
+                    <p>Premium Requests</p>
+                </div>
+                <div class="admin-stat-spark"><span></span><span></span><span></span></div>
+            </article>
+        </section>
+
+        <section class="admin-insights">
+            <article class="admin-overview">
+                <div>
+                    <p class="admin-overview-label">Latest Update</p>
+                    <h2 id="latest-activity">Waiting for dashboard data</h2>
+                </div>
+                <p id="dashboard-summary">Data will appear here after the server responds.</p>
+            </article>
+            <article class="admin-activity-card">
+                <div>
+                    <p class="admin-overview-label">Live Signals</p>
+                    <h2>Data Flow</h2>
+                </div>
+                <div class="admin-flow-bars" aria-hidden="true">
+                    <span style="height: 42%"></span>
+                    <span style="height: 70%"></span>
+                    <span style="height: 52%"></span>
+                    <span style="height: 86%"></span>
+                    <span style="height: 64%"></span>
+                </div>
+            </article>
+        </section>
+
+        <section class="admin-analytics">
+            <div class="admin-section-heading admin-section-heading-row">
+                <div>
+                    <p>Analytics Overview</p>
+                    <h2>Data Visualization</h2>
+                </div>
+                <div class="admin-export-actions">
+                    <a href="/api/export/feedback">Feedback CSV</a>
+                    <a href="/api/export/scans">Scans CSV</a>
+                    <a href="/api/export/premium">Premium CSV</a>
+                </div>
+            </div>
+
+            <div class="admin-chart-grid">
+                <article class="admin-chart-card">
+                    <div class="admin-chart-heading">
+                        <div>
+                            <p>Recognition</p>
+                            <h3>Most Common Scan Results</h3>
+                        </div>
+                        <span id="top-scan-label">Top 5</span>
+                    </div>
+                    <div id="scan-chart" class="admin-chart-list"></div>
+                </article>
+
+                <article class="admin-chart-card">
+                    <div class="admin-chart-heading">
+                        <div>
+                            <p>Activity</p>
+                            <h3>Scans By Day</h3>
+                        </div>
+                        <span>Recent</span>
+                    </div>
+                    <div id="daily-chart" class="admin-chart-list"></div>
+                </article>
+
+                <article class="admin-chart-card">
+                    <div class="admin-chart-heading">
+                        <div>
+                            <p>Revenue</p>
+                            <h3>Plan Interest</h3>
+                        </div>
+                        <span>Plans</span>
+                    </div>
+                    <div id="premium-chart" class="admin-chart-list"></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="admin-tools">
+            <div>
+                <p>Search & Filter</p>
+                <h2>Manage Saved Data</h2>
+            </div>
+            <div class="admin-search-box">
+                <input type="search" id="admin-search" placeholder="Search name, email, scan result, plan, date...">
+                <button id="admin-clear-search" type="button">Clear</button>
+            </div>
+        </section>
+
+        <section class="admin-grid">
+            <article class="admin-panel">
+                <div class="admin-panel-heading">
+                    <div>
+                        <p>Community</p>
+                        <h2>Feedback</h2>
+                    </div>
+                    <span id="feedback-badge">0 items</span>
+                </div>
+                <div id="feedback-list" class="admin-list"></div>
+            </article>
+
+            <article class="admin-panel">
+                <div class="admin-panel-heading">
+                    <div>
+                        <p>Recognition</p>
+                        <h2>Scan History</h2>
+                    </div>
+                    <span id="scan-badge">0 items</span>
+                </div>
+                <div id="scan-list" class="admin-list"></div>
+            </article>
+
+            <article class="admin-panel">
+                <div class="admin-panel-heading">
+                    <div>
+                        <p>Revenue</p>
+                        <h2>Premium Requests</h2>
+                    </div>
+                    <span id="premium-badge">0 items</span>
+                </div>
+                <div id="premium-list" class="admin-list"></div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        let adminState = {
+            feedback: [],
+            scanHistory: [],
+            premiumRequests: [],
+            searchTerm: ""
+        };
+
+        function formatDate(value) {
+            if (!value) {
+                return "No date";
+            }
+
+            return new Date(value).toLocaleString();
+        }
+
+        function emptyText(container, text) {
+            container.innerHTML = `<p class="admin-empty">${text}</p>`;
+        }
+
+        function escapeHtml(value) {
+            return String(value || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function itemCountText(items) {
+            return `${items.length} ${items.length === 1 ? "item" : "items"}`;
+        }
+
+        function newestItem(...groups) {
+            return groups
+                .flat()
+                .filter((item) => item && item.createdAt)
+                .sort((first, second) => new Date(second.createdAt) - new Date(first.createdAt))[0];
+        }
+
+        function countBy(items, getKey) {
+            return items.reduce((totals, item) => {
+                const key = getKey(item);
+                if (!key) {
+                    return totals;
+                }
+
+                totals[key] = (totals[key] || 0) + 1;
+                return totals;
+            }, {});
+        }
+
+        function sortedEntries(counts) {
+            return Object.entries(counts)
+                .sort((first, second) => second[1] - first[1] || first[0].localeCompare(second[0]));
+        }
+
+        function renderBarChart(containerId, entries, emptyMessage) {
+            const container = document.getElementById(containerId);
+            if (!container) {
+                return;
+            }
+
+            if (!entries.length) {
+                emptyText(container, emptyMessage);
+                return;
+            }
+
+            const maxValue = Math.max(...entries.map((entry) => entry[1]));
+            container.innerHTML = entries.map(([label, value]) => {
+                const width = Math.max(8, Math.round((value / maxValue) * 100));
+                return `
+                    <div class="admin-chart-row">
+                        <div class="admin-chart-row-top">
+                            <strong>${escapeHtml(label)}</strong>
+                            <span>${value}</span>
+                        </div>
+                        <div class="admin-chart-track">
+                            <span style="width: ${width}%"></span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function dateKey(value) {
+            if (!value) {
+                return "";
+            }
+
+            return new Date(value).toLocaleDateString(undefined, {
+                month: "short",
+                day: "numeric"
+            });
+        }
+
+        function renderAnalytics(scanHistory, premiumRequests) {
+            const topScans = sortedEntries(countBy(scanHistory, (item) => item.result || "No result")).slice(0, 5);
+            const scansByDay = sortedEntries(countBy(scanHistory, (item) => dateKey(item.createdAt))).slice(0, 7);
+            const premiumPlans = sortedEntries(countBy(premiumRequests, (item) => item.plan || "Unknown plan"));
+
+            document.getElementById("top-scan-label").textContent = `${topScans.length || 0} shown`;
+
+            renderBarChart("scan-chart", topScans, "No scan data to visualize yet.");
+            renderBarChart("daily-chart", scansByDay, "No daily scan activity yet.");
+            renderBarChart("premium-chart", premiumPlans, "No premium requests yet.");
+        }
+
+        function itemMatchesSearch(item, term) {
+            if (!term) {
+                return true;
+            }
+
+            return Object.values(item)
+                .join(" ")
+                .toLowerCase()
+                .includes(term);
+        }
+
+        function filterItems(items) {
+            const term = adminState.searchTerm.trim().toLowerCase();
+            return items.filter((item) => itemMatchesSearch(item, term));
+        }
+
+        function withIndexes(items) {
+            return items.map((item, index) => ({
+                ...item,
+                __index: index
+            }));
+        }
+
+        function renderFilteredAdminData() {
+            const feedback = filterItems(withIndexes(adminState.feedback));
+            const scanHistory = filterItems(withIndexes(adminState.scanHistory));
+            const premiumRequests = filterItems(withIndexes(adminState.premiumRequests));
+
+            document.getElementById("feedback-badge").textContent = itemCountText(feedback);
+            document.getElementById("scan-badge").textContent = itemCountText(scanHistory);
+            document.getElementById("premium-badge").textContent = itemCountText(premiumRequests);
+
+            renderFeedback(feedback);
+            renderScans(scanHistory);
+            renderPremium(premiumRequests);
+        }
+
+        async function deleteAdminItem(type, index) {
+            const confirmed = confirm("Delete this saved item?");
+            if (!confirmed) {
+                return;
+            }
+
+            const response = await fetch(`/api/admin/delete/${type}/${index}`, {
+                method: "DELETE"
+            });
+
+            if (!response.ok) {
+                alert("Could not delete this item.");
+                return;
+            }
+
+            await loadAdminData();
+        }
+
+        function applyAdminTheme(theme) {
+            const useDark = theme === "dark";
+            document.body.classList.toggle("admin-dark", useDark);
+
+            const toggle = document.getElementById("admin-theme-toggle");
+            const icon = document.getElementById("admin-theme-icon");
+            if (toggle) {
+                toggle.setAttribute("aria-label", useDark ? "Switch to light mode" : "Switch to dark mode");
+            }
+            if (icon) {
+                icon.textContent = useDark ? "Sun" : "Moon";
+            }
+        }
+
+        function setupAdminThemeToggle() {
+            const savedTheme = localStorage.getItem("signify-admin-theme") || "dark";
+            applyAdminTheme(savedTheme);
+
+            const toggle = document.getElementById("admin-theme-toggle");
+            if (!toggle) {
+                return;
+            }
+
+            toggle.addEventListener("click", () => {
+                const nextTheme = document.body.classList.contains("admin-dark") ? "light" : "dark";
+                localStorage.setItem("signify-admin-theme", nextTheme);
+                applyAdminTheme(nextTheme);
+            });
+        }
+
+        function renderFeedback(items) {
+            const container = document.getElementById("feedback-list");
+            if (!items.length) {
+                emptyText(container, "No feedback yet.");
+                return;
+            }
+
+            container.innerHTML = items.map((item) => `
+                <div class="admin-item">
+                    <div class="admin-item-topline">
+                        <strong>${escapeHtml(item.name || "Anonymous")}</strong>
+                        <small>Feedback</small>
+                    </div>
+                    <span>${escapeHtml(item.email || "No email")}</span>
+                    <p>${escapeHtml(item.message || "No message")}</p>
+                    <div class="admin-item-actions">
+                        <time>${formatDate(item.createdAt)}</time>
+                        <button type="button" data-delete-type="feedback" data-delete-index="${item.__index}">Delete</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderScans(items) {
+            const container = document.getElementById("scan-list");
+            if (!items.length) {
+                emptyText(container, "No scan results yet.");
+                return;
+            }
+
+            container.innerHTML = items.map((item) => `
+                <div class="admin-item">
+                    <div class="admin-item-topline">
+                        <strong>${escapeHtml(item.result || "No result")}</strong>
+                        <small>Scan</small>
+                    </div>
+                    <span>Source: ${escapeHtml(item.source || "unknown")}</span>
+                    <div class="admin-item-actions">
+                        <time>${formatDate(item.createdAt)}</time>
+                        <button type="button" data-delete-type="scans" data-delete-index="${item.__index}">Delete</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderPremium(items) {
+            const container = document.getElementById("premium-list");
+            if (!items.length) {
+                emptyText(container, "No premium requests yet.");
+                return;
+            }
+
+            container.innerHTML = items.map((item) => `
+                <div class="admin-item">
+                    <div class="admin-item-topline">
+                        <strong>${escapeHtml(item.plan || "Unknown plan")}</strong>
+                        <small>Lead</small>
+                    </div>
+                    <span>${escapeHtml(item.email || "No email")}</span>
+                    <div class="admin-item-actions">
+                        <time>${formatDate(item.createdAt)}</time>
+                        <button type="button" data-delete-type="premium" data-delete-index="${item.__index}">Delete</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function loadAdminData() {
+            try {
+                const response = await fetch("/api/admin");
+                const data = await response.json();
+
+                const feedback = data.feedback || [];
+                const scanHistory = data.scanHistory || [];
+                const premiumRequests = data.premiumRequests || [];
+                adminState.feedback = feedback;
+                adminState.scanHistory = scanHistory;
+                adminState.premiumRequests = premiumRequests;
+
+                document.getElementById("feedback-count").textContent = feedback.length;
+                document.getElementById("scan-count").textContent = scanHistory.length;
+                document.getElementById("premium-count").textContent = premiumRequests.length;
+                document.getElementById("feedback-badge").textContent = itemCountText(feedback);
+                document.getElementById("scan-badge").textContent = itemCountText(scanHistory);
+                document.getElementById("premium-badge").textContent = itemCountText(premiumRequests);
+                document.getElementById("backend-status").textContent = "Connected to http://localhost:3000";
+                document.getElementById("dashboard-summary").textContent = `${feedback.length} feedback messages, ${scanHistory.length} scan results, and ${premiumRequests.length} premium requests are currently saved.`;
+
+                const latest = newestItem(feedback, scanHistory, premiumRequests);
+                document.getElementById("latest-activity").textContent = latest
+                    ? formatDate(latest.createdAt)
+                    : "No activity saved yet";
+
+                renderFilteredAdminData();
+                renderAnalytics(scanHistory, premiumRequests);
+            } catch (error) {
+                document.getElementById("backend-status").textContent = "Connection failed";
+                document.getElementById("latest-activity").textContent = "Backend not connected";
+                document.getElementById("dashboard-summary").textContent = "Start the local Node server to load dashboard data.";
+                document.querySelector(".admin-grid").innerHTML = `
+                    <article class="admin-panel">
+                        <h2>Backend not connected</h2>
+                        <p class="admin-empty">Run <code>node server.js</code>, then open <code>http://localhost:3000/admin.html</code>.</p>
+                    </article>
+                `;
+            }
+        }
+
+        setupAdminThemeToggle();
+        loadAdminData();
+
+        document.addEventListener("input", (event) => {
+            if (event.target.id !== "admin-search") {
+                return;
+            }
+
+            adminState.searchTerm = event.target.value;
+            renderFilteredAdminData();
+        });
+
+        document.addEventListener("click", (event) => {
+            if (event.target.id === "admin-clear-search") {
+                const searchInput = document.getElementById("admin-search");
+                adminState.searchTerm = "";
+                if (searchInput) {
+                    searchInput.value = "";
+                }
+                renderFilteredAdminData();
+                return;
+            }
+
+            const deleteButton = event.target.closest("[data-delete-type]");
+            if (!deleteButton) {
+                return;
+            }
+
+            deleteAdminItem(deleteButton.dataset.deleteType, deleteButton.dataset.deleteIndex);
+        });
+    </script>
+</body>
+</html>

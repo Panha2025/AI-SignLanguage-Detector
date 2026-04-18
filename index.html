@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signify AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#121212] text-gray-100 transition-colors duration-300">
+
+    <nav class="home-nav flex items-center justify-between px-6 md:px-12 py-4 bg-[#141824] border-b border-gray-800 z-50">
+        <div class="nav-brand flex items-center gap-2">
+            <div class="nav-logo w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                <span class="text-white text-xs">AI</span>
+            </div>
+            <span class="font-bold text-xl tracking-tight text-blue-400">SIGNIFY</span>
+        </div>
+        
+        <div class="nav-links hidden md:flex space-x-8 font-medium">
+            <a href="#home" class="hover:text-blue-400 transition">Home</a>
+            <a href="#scanner" class="hover:text-blue-400 transition">Signify AI</a>
+            <a href="#impact" class="hover:text-blue-400 transition">Impact</a>
+            <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+        </div>
+
+        <div class="nav-actions flex items-center gap-3">
+            <button id="theme-toggle" class="nav-icon-button p-2 rounded-lg bg-gray-800 hover:ring-2 ring-blue-400 transition" aria-label="Toggle theme">
+                <span id="theme-icon">&#x1F319;</span>
+            </button>
+            <a href="#scanner" class="nav-scan-link hidden lg:inline-flex">Start Scanner</a>
+            <button class="nav-language-button border border-gray-600 px-4 py-1 rounded-md flex items-center gap-2 hover:bg-gray-800 transition">
+                English <span>&#9662;</span>
+            </button>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle md:hidden" type="button" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu md:hidden hidden">
+            <a href="#home">Home</a>
+            <a href="#scanner">Signify AI</a>
+            <a href="#impact">Impact</a>
+            <a href="#contact">Contact</a>
+            <a href="#scanner">Start Scanner</a>
+        </div>
+    </nav>
+
+    <header id="home" class="max-w-4xl mx-auto text-center py-20 px-6 scroll-mt-28">
+        <h1 class="text-5xl font-extrabold text-white mb-6">Read Sign Language in Real Time</h1>
+        <p class="text-lg text-gray-400">Detect A-Z, 0-9, and the space sign (_) instantly with live AI camera recognition.</p>
+    </header>
+
+    <section class="intro-section max-w-7xl mx-auto px-6 mb-16">
+        <div class="intro-panel rounded-[8px] p-8 md:p-12 grid md:grid-cols-2 gap-10 items-center border border-white/10 shadow-2xl overflow-hidden">
+            <div class="intro-copy relative z-10">
+                <span class="intro-kicker">
+                    AI Sign Language Introduction
+                </span>
+                <div class="space-y-4">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight">
+                        Communicate Faster With Signify
+                    </h2>
+                    <p class="text-base md:text-lg text-slate-600 dark:text-slate-300 leading-8">
+                        This project is an AI-based scanning system designed to detect and interpret sign language using a camera. By analyzing hand gestures in real time, the system can recognize different signs and convert them into meaningful text or output. The goal of this project is to improve communication between people who use sign language and those who do not, making interaction faster, easier, and more inclusive.
+                    </p>
+                </div>
+                <div class="intro-feature-list">
+                    <div><span>01</span><strong>Live camera recognition</strong></div>
+                    <div><span>02</span><strong>Character-by-character output</strong></div>
+                    <div><span>03</span><strong>Private browser AI</strong></div>
+                </div>
+                <div class="intro-actions">
+                    <a href="#scanner">Start scanning</a>
+                    <a href="#impact">See impact</a>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center">
+                <div class="intro-visual-card rounded-[8px] p-6 md:p-8 w-full max-w-md">
+                    <div class="intro-system-bar">
+                        <span>Live Model</span>
+                        <strong>96%</strong>
+                    </div>
+                    <div class="intro-scanner-mockup relative z-10">
+                        <div class="intro-scanner-top">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <strong>Signify Vision</strong>
+                        </div>
+                        <div class="intro-scanner-screen">
+                            <div class="intro-target-ring intro-target-ring-one"></div>
+                            <div class="intro-target-ring intro-target-ring-two"></div>
+                            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="AI scanner illustration" class="floating-robot">
+                            <div class="intro-hud-chip intro-hud-chip-left">A-Z</div>
+                            <div class="intro-hud-chip intro-hud-chip-right">0-9</div>
+                            <div class="intro-scanner-line"></div>
+                        </div>
+                        <div class="intro-scanner-output">
+                            <span>Detected</span>
+                            <strong>HELLO</strong>
+                            <small>Confidence 96%</small>
+                        </div>
+                    </div>
+                    <div class="intro-metric-grid relative z-10 mt-6 grid grid-cols-3 gap-3 text-center">
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Letters</p>
+                            <p class="text-lg font-bold text-green-500">A-Z</p>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Numbers</p>
+                            <p class="text-lg font-bold text-violet-500">0-9</p>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Space</p>
+                            <p class="text-lg font-bold text-blue-500">_</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact" class="max-w-7xl mx-auto px-6 mb-20 scroll-mt-28">
+        <div class="text-center max-w-4xl mx-auto mb-12">
+            <span class="section-pill">Why Signify</span>
+            <h2 class="text-4xl md:text-6xl font-black mt-5 text-slate-900 dark:text-white">Built for <span class="text-cyan-400">real impact</span></h2>
+            <p class="text-lg md:text-xl text-slate-500 dark:text-slate-400 mt-5 leading-9">Every feature is designed to lower the barrier between sign language users and the world.</p>
+        </div>
+
+        <div class="impact-cycle">
+            <div class="impact-cycle-center">
+                <span>Signify</span>
+                <strong>Impact Cycle</strong>
+                <p>Recognize, translate, protect, and improve communication.</p>
+            </div>
+
+            <article class="impact-card impact-cycle-card impact-cycle-card-1">
+                <div class="impact-icon bg-violet-500">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" alt="AI recognition icon">
+                </div>
+                <h3>Neural AI Recognition</h3>
+                <p>Powered by a Teachable Machine model trained for fast, reliable live sign classification.</p>
+            </article>
+            <article class="impact-card impact-card-highlight impact-cycle-card impact-cycle-card-2">
+                <div class="impact-icon bg-amber-500">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2088/2088617.png" alt="Fast detection icon">
+                </div>
+                <h3>Zero-Latency Detection</h3>
+                <p>No scan button, no delay. Results refresh automatically as soon as your hand pose changes.</p>
+            </article>
+            <article class="impact-card impact-cycle-card impact-cycle-card-3">
+                <div class="impact-icon bg-sky-500">
+                    <img src="https://cdn-icons-png.flaticon.com/512/685/685655.png" alt="Camera support icon">
+                </div>
+                <h3>Multi-Camera Support</h3>
+                <p>Switch between front and rear cameras with one tap on phones, tablets, and laptops.</p>
+            </article>
+            <article class="impact-card impact-cycle-card impact-cycle-card-4">
+                <div class="impact-icon bg-emerald-500">
+                    <img src="https://cdn-icons-png.flaticon.com/512/5351/5351663.png" alt="Inclusive design icon">
+                </div>
+                <h3>Inclusive by Design</h3>
+                <p>Built to make communication simpler between the deaf community and the hearing world.</p>
+            </article>
+            <article class="impact-card impact-cycle-card impact-cycle-card-5">
+                <div class="impact-icon bg-pink-500">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" alt="Privacy icon">
+                </div>
+                <h3>100% Private</h3>
+                <p>Everything runs in your browser, so your camera feed and detected signs stay on your device.</p>
+            </article>
+            <article class="impact-card impact-cycle-card impact-cycle-card-6">
+                <div class="impact-icon bg-indigo-500">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4762/4762311.png" alt="Sign vocabulary icon">
+                </div>
+                <h3>36 Unique Signs</h3>
+                <p>Recognizes A-Z, digits 0-9, and the space sign so users can build real words and phrases.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how-section max-w-7xl mx-auto px-6 mb-24 scroll-mt-28">
+        <div class="how-heading">
+            <span class="section-pill">Three-step flow</span>
+            <h2>How it <span>works</span></h2>
+            <p>Signify moves from permission, to gesture recognition, to a saved phrase. Each step feeds into the next so the user experience feels natural.</p>
+        </div>
+
+        <div class="how-flow">
+            <article class="how-flow-card how-flow-card-one">
+                <div class="how-node">
+                    <span>01</span>
+                    <img src="https://cdn-icons-png.flaticon.com/512/685/685655.png" alt="">
+                </div>
+                <div>
+                    <p class="how-label">Connect</p>
+                    <h3>Allow Camera</h3>
+                    <p>Grant camera permissions so Signify can see your hand signs through your device camera.</p>
+                </div>
+            </article>
+            <div class="how-connector">
+                <span></span>
+            </div>
+            <article class="how-flow-card how-flow-card-two">
+                <div class="how-node">
+                    <span>02</span>
+                    <img src="https://cdn-icons-png.flaticon.com/512/4543/4543445.png" alt="">
+                </div>
+                <div>
+                    <p class="how-label">Recognize</p>
+                    <h3>Make a Sign</h3>
+                    <p>Hold up your hand and form any letter A-Z, number 0-9, or use _ for a space between words.</p>
+                </div>
+            </article>
+            <div class="how-connector">
+                <span></span>
+            </div>
+            <article class="how-flow-card how-flow-card-three">
+                <div class="how-node">
+                    <span>03</span>
+                    <img src="https://cdn-icons-png.flaticon.com/512/3898/3898082.png" alt="">
+                </div>
+                <div>
+                    <p class="how-label">Translate</p>
+                    <h3>See the Result</h3>
+                    <p>The AI recognizes your gesture, displays the character, and builds your sentence live.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="scanner" class="max-w-7xl mx-auto px-6 mb-24 scroll-mt-28">
+        <div class="scanner-shell rounded-[28px] p-8 md:p-12">
+            <div class="scanner-simple-heading">
+                <h2>Live Scanning</h2>
+            </div>
+            <div class="scanner-grid grid xl:grid-cols-2 gap-6 items-stretch">
+                <div>
+                    <div class="scanner-camera-frame scanner-equal-card">
+                        <div class="scanner-panel-title">
+                            <div>
+                                <span>Input Source</span>
+                                <strong>Camera / Upload</strong>
+                            </div>
+                            <small>Ready</small>
+                        </div>
+                        <div class="camera-badge"><span class="camera-dot"></span><span id="camera-status">AI Ready</span></div>
+                        <div class="fps-badge" id="fps-counter">0 fps</div>
+
+                        <div id="media-container" class="scanner-media">
+                            <p id="placeholder-text" class="text-slate-400 text-center px-6">Camera feed or uploaded sign image will appear here.</p>
+                            <video id="webcam" class="hidden w-full h-full object-cover" autoplay playsinline muted></video>
+                            <img id="preview-img" class="hidden w-full h-full object-cover" alt="Uploaded sign preview">
+                            <div class="scanner-corners scanner-corner-tl"></div>
+                            <div class="scanner-corners scanner-corner-tr"></div>
+                            <div class="scanner-corners scanner-corner-bl"></div>
+                            <div class="scanner-corners scanner-corner-br"></div>
+                            <div class="scanner-line"></div>
+                        </div>
+
+                        <div id="camera-actions" class="camera-actions">
+                            <button id="btn-camera" class="camera-action-button camera-action-primary">Webcam</button>
+                            <button id="btn-flip" class="hidden camera-action-button">Flip Camera</button>
+                            <label class="camera-action-button cursor-pointer">
+                                Upload
+                                <input type="file" id="file-upload" class="hidden" accept="image/*">
+                            </label>
+                            <button id="btn-stop" class="hidden camera-action-button camera-action-stop">Stop Detection</button>
+                        </div>
+
+                        <div class="scanner-guide">
+                            <div><span>01</span><strong>Center hand</strong></div>
+                            <div><span>02</span><strong>Hold steady</strong></div>
+                            <div><span>03</span><strong>Stop to save</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div id="result-display" class="output-panel scanner-equal-card current-output-panel">
+                        <div class="output-topline">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Current Output</span>
+                            <small>Live Result</small>
+                        </div>
+                        <h3 id="mood-text" class="text-5xl md:text-6xl font-black text-cyan-400 mt-4">...</h3>
+                        <p id="confidence-text" class="text-sm text-slate-400 mt-4">Waiting for a clear hand sign.</p>
+                        <div class="output-insights">
+                            <div>
+                                <span>Mode</span>
+                                <strong>Character Builder</strong>
+                            </div>
+                            <div>
+                                <span>Audio</span>
+                                <strong>Speech Ready</strong>
+                            </div>
+                        </div>
+                        <div class="sentence-box mt-6">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Word Or Phrase</span>
+                            <div id="sentence-output" class="sentence-output mt-3">Your saved word or phrase will appear here after you stop detection.</div>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-4">Detection stores English letters, numbers, and spaces while scanning. Press Stop Detection to finalize and hear the word or phrase.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="premium" class="premium-section max-w-7xl mx-auto px-6 mb-24 scroll-mt-28">
+        <div class="text-center max-w-4xl mx-auto mb-12">
+            <span class="premium-pill">Premium Features</span>
+            <h2 class="text-4xl md:text-5xl font-black text-white mt-5">Upgrade Your Experience</h2>
+            <p class="text-lg md:text-xl text-slate-400 mt-4">Unlock advanced features for better accuracy and convenience.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <article class="premium-card premium-card-pro">
+                <div class="premium-plan-header">
+                    <div class="premium-plan-icon premium-pro-icon">
+                        <span>&#10022;</span>
+                    </div>
+                    <div>
+                        <h3>Pro Plan</h3>
+                        <p>Enhanced Detection</p>
+                    </div>
+                </div>
+
+                <div class="premium-price">
+                    <span>$9.99</span>
+                    <small>/month</small>
+                </div>
+                <p class="premium-note">Cancel anytime</p>
+
+                <h4>What you'll get:</h4>
+                <ul class="premium-list">
+                    <li><strong>Advanced AI Model</strong><span>Up to 99% accuracy with state-of-the-art detection algorithms</span></li>
+                    <li><strong>Real-time Processing</strong><span>Instant sign recognition with zero lag for smooth communication</span></li>
+                    <li><strong>Context-Aware Detection</strong><span>Understands word patterns for better sentence construction</span></li>
+                    <li><strong>Low-Light Support</strong><span>Works perfectly in various lighting conditions</span></li>
+                    <li><strong>Priority Support</strong><span>Get help from our team within 24 hours</span></li>
+                </ul>
+
+                <button id="btn-pro-plan" class="premium-button premium-button-pro">Upgrade to Pro</button>
+            </article>
+
+            <article class="premium-card premium-card-featured">
+                <div class="popular-ribbon">Most Popular</div>
+                <div class="premium-plan-header">
+                    <div class="premium-plan-icon premium-featured-icon">
+                        <span>&#9635;</span>
+                    </div>
+                    <div>
+                        <h3>Premium Plan</h3>
+                        <p>Video Translation</p>
+                    </div>
+                </div>
+
+                <div class="premium-price">
+                    <span>$24.99</span>
+                    <small>/month</small>
+                </div>
+                <p class="premium-note">Includes all Pro features</p>
+
+                <h4>What you'll get:</h4>
+                <ul class="premium-list">
+                    <li><strong>All Pro Features</strong><span>Everything from Pro Plan plus exclusive Premium benefits</span></li>
+                    <li><strong>Video to Text Conversion</strong><span>Upload videos up to 5 minutes and get instant text translation</span></li>
+                    <li><strong>Batch Processing</strong><span>Upload multiple videos and process them simultaneously</span></li>
+                    <li><strong>Downloadable Transcripts</strong><span>Export results in TXT, PDF, or DOCX format</span></li>
+                    <li><strong>Cloud Storage</strong><span>Save up to 100 videos with unlimited access to history</span></li>
+                    <li><strong>API Access</strong><span>Integrate our service into your own applications</span></li>
+                    <li><strong>VIP Support</strong><span>Dedicated support manager and instant assistance</span></li>
+                </ul>
+
+                <button id="btn-premium-plan" class="premium-button premium-button-featured">Upgrade to Premium</button>
+            </article>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section max-w-6xl mx-auto px-6 py-20 scroll-mt-28">
+        <h2 class="contact-title text-4xl font-bold mb-8 text-center">Feedback Us</h2>
+        <div class="contact-panel flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2 flex justify-center">
+                <div class="contact-visual-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="AI Robot" class="w-72 md:w-96 floating-robot">
+                    <div class="contact-note">
+                        <strong>Feedback helps us improve detection.</strong>
+                        <span>Share what worked and what should be better.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2">
+                <form id="feedback-form" class="space-y-5">
+                    <div>
+                        <label class="text-sm font-semibold text-gray-400">Name</label>
+                        <input type="text" name="name" placeholder="Jane Smith" required class="w-full p-4 mt-1 bg-gray-50 dark:bg-[#2a2a2a] border dark:border-gray-700 rounded-xl outline-none focus:ring-2 ring-blue-500 transition">
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold text-gray-400">Email</label>
+                        <input type="email" name="email" placeholder="jane@framer.com" required class="w-full p-4 mt-1 bg-gray-50 dark:bg-[#2a2a2a] border dark:border-gray-700 rounded-xl outline-none focus:ring-2 ring-blue-500 transition">
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold text-gray-400">Message</label>
+                        <textarea rows="4" name="message" placeholder="Feedback us" required class="w-full p-4 mt-1 bg-gray-50 dark:bg-[#2a2a2a] border dark:border-gray-700 rounded-xl outline-none focus:ring-2 ring-blue-500 transition"></textarea>
+                    </div>
+                    <button type="submit" class="px-10 py-3 border-2 border-slate-900 dark:border-white font-bold rounded-xl hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition">
+                        Submit
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0f344d] text-white pt-20 pb-10 px-6 md:px-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <p class="font-bold text-lg mb-4">Email</p>
+                <p class="text-gray-300">minh.ouddompanha@gmail.com</p>
+            </div>
+            <div>
+                <p class="font-bold text-lg mb-4">Office Address</p>
+                <p class="text-gray-300">Phnom Penh</p>
+            </div>
+            <div>
+                <p class="font-bold text-lg mb-4">Phone Number</p>
+                <p class="text-gray-300">+855 12131415</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <a href="#" class="hover:text-blue-300 transition">Twitter &nearr;</a>
+                <a href="#" class="hover:text-blue-300 transition">LinkedIn &nearr;</a>
+                <a href="#" class="hover:text-blue-300 transition">Instagram &nearr;</a>
+                <a href="#" class="hover:text-blue-300 transition">Facebook &nearr;</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-gray-600 pt-8 flex justify-end">
+            <p class="text-gray-400 text-sm">&copy; 2026 Signify All Right Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
